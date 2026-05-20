@@ -1,0 +1,26 @@
+---
+interface Props {
+  label: string;
+  title: string;
+  price: string;
+  originalPrice?: string;
+  imageText: string;
+  buttonLabel: string;
+}
+
+const { label, title, price, originalPrice, imageText, buttonLabel } = Astro.props;
+const imageSrc = `https://placehold.co/480x360?text=${encodeURIComponent(imageText)}`;
+---
+
+<article class="overflow-hidden rounded-md border border-border bg-surface shadow-lg shadow-black/15">
+  <img class="h-52 w-full bg-white object-contain p-4" src={imageSrc} alt={title} />
+  <div class="p-5">
+    <p class="text-xs font-bold uppercase text-accent">{label}</p>
+    <h3 class="mt-1 min-h-12 font-extrabold">{title}</h3>
+    <p class="mt-2">
+      <span class="font-black">{price}</span>
+      {originalPrice && <span class="text-sm text-muted line-through"> {originalPrice}</span>}
+    </p>
+    <button class="mt-4 w-full rounded-full bg-accent py-3 font-bold text-white" type="button">{buttonLabel}</button>
+  </div>
+</article>

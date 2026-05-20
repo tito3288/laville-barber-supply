@@ -1,0 +1,70 @@
+---
+const navItems = [
+  { href: "#shop", label: "Shop" },
+  { href: "#cats", label: "Categories" },
+  { href: "#service", label: "Repairs" },
+  { href: "#visit", label: "Visit" },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-border bg-background/95 shadow-lg shadow-black/20 backdrop-blur">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4">
+    <a href="/" aria-label="LaVille Barber Supply home" class="inline-flex shrink-0">
+      <img
+        src="/images/laville-barber-supply-logo.png"
+        alt="LaVille Barber Supply logo"
+        class="h-14 w-auto object-contain sm:h-16"
+      />
+    </a>
+
+    <div class="hidden flex-1 justify-center px-8 md:flex">
+      <label class="flex w-full max-w-xl items-center rounded-full border border-border bg-subtle px-5 py-3">
+        <span class="sr-only">Search products</span>
+        <input class="w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted" placeholder="Search clippers, blades, shears, repairs" />
+        <span aria-hidden="true" class="text-secondary">⌕</span>
+      </label>
+    </div>
+
+    <nav class="hidden items-center gap-6 text-sm font-semibold md:flex" aria-label="Primary navigation">
+      {navItems.map((item) => <a class="text-foreground transition hover:text-accent" href={item.href}>{item.label}</a>)}
+      <button class="rounded-full bg-accent px-5 py-3 font-bold text-white" type="button">Cart 0</button>
+    </nav>
+
+    <button
+      id="menuB"
+      class="rounded-full border border-border p-2 md:hidden"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="navB"
+    >
+      <span class="mb-1.5 block h-0.5 w-6 bg-foreground"></span>
+      <span class="mb-1.5 block h-0.5 w-6 bg-foreground"></span>
+      <span class="block h-0.5 w-6 bg-foreground"></span>
+    </button>
+  </div>
+
+  <div id="navB" class="hidden border-t border-border bg-background px-4 pb-4 md:hidden">
+    <label class="my-3 flex rounded-full border border-border bg-subtle px-4 py-3">
+      <span class="sr-only">Search products</span>
+      <input class="w-full bg-transparent text-foreground outline-none placeholder:text-muted" placeholder="Search products" />
+      <span aria-hidden="true" class="text-secondary">⌕</span>
+    </label>
+    <nav aria-label="Mobile navigation">
+      <a class="block py-3 font-semibold" href="#shop">Shop Products</a>
+      <a class="block py-3 font-semibold" href="#cats">Categories</a>
+      <a class="block py-3 font-semibold" href="#service">Sharpening & Repairs</a>
+      <a class="block py-3 font-semibold" href="#visit">Visit Store</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const menuButton = document.getElementById("menuB");
+  const mobileNav = document.getElementById("navB");
+
+  menuButton?.addEventListener("click", () => {
+    const isOpen = mobileNav?.classList.toggle("hidden") === false;
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+  });
+</script>

@@ -1,5 +1,18 @@
 ---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import CategoryPills from "../components/CategoryPills.astro";
+import ProductGrid from "../components/ProductGrid.astro";
+import ServiceCards from "../components/ServiceCards.astro";
+import SocialProof from "../components/SocialProof.astro";
+import VisitCta from "../components/VisitCta.astro";
+import Footer from "../components/Footer.astro";
 
+const title = "LaVille Barber Supply | Barber Supply in South Bend, IN";
+const description =
+  "Shop barber and groomer essentials from LaVille Barber Supply & Ed Vogel Company, with practical service, sharp pricing, and repair know-how.";
+const canonical = "https://lavillebarbersupply.com/";
 ---
 
 <html lang="en">
@@ -7,11 +20,29 @@
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<link rel="canonical" href={canonical} />
+		<meta name="description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Barlow+Condensed:wght@600;800;900&display=swap" rel="stylesheet" />
+		<title>{title}</title>
 	</head>
-	<body>
-		<h1>Astro</h1>
+	<body class="overflow-x-hidden bg-background text-foreground">
+		<Header />
+		<main>
+			<Hero />
+			<CategoryPills />
+			<ProductGrid />
+			<ServiceCards />
+			<SocialProof />
+			<VisitCta />
+		</main>
+		<Footer />
 	</body>
 </html>

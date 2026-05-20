@@ -1,0 +1,48 @@
+---
+import ProductCard from "./ProductCard.astro";
+
+const products = [
+  {
+    label: "SALE",
+    title: "BaBylissPRO LithiumFX+ Trimmer & Shaver Combo",
+    price: "$175.00",
+    originalPrice: "$219.95",
+    imageText: "BaBylissPRO Combo",
+    buttonLabel: "Add to Cart",
+  },
+  {
+    label: "PRE-ORDER",
+    title: "JRL Magnetic Straight Edge Razor",
+    price: "$25.00",
+    imageText: "JRL Razor",
+    buttonLabel: "Buy Now",
+  },
+  {
+    label: "RAZOR BLADES",
+    title: "Tondeo TSS 3 Razor Blade",
+    price: "$12.00",
+    imageText: "Tondeo Blade",
+    buttonLabel: "Buy Now",
+  },
+  {
+    label: "MACHINES",
+    title: "XCeed Professional Hair Clipper with IN2 Vector Motor",
+    price: "$285.00",
+    imageText: "XCeed Clipper",
+    buttonLabel: "Buy Now",
+  },
+];
+---
+
+<section id="shop" class="mx-auto max-w-7xl px-4 py-12">
+  <div class="mb-6 flex items-end justify-between gap-4">
+    <div>
+      <p class="text-xs font-black uppercase tracking-widest text-accent">Quick shop</p>
+      <h2 class="head text-4xl font-black uppercase sm:text-5xl">Popular products</h2>
+    </div>
+    <a class="hidden font-bold text-secondary transition hover:text-accent sm:block" href="#shop">View all →</a>
+  </div>
+  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    {products.map((product) => <ProductCard {...product} />)}
+  </div>
+</section>
