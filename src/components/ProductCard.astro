@@ -4,16 +4,16 @@ interface Props {
   title: string;
   price: string;
   originalPrice?: string;
-  imageText: string;
+  visual: "clipper" | "razor" | "blade" | "machine";
   buttonLabel: string;
+  revealDelay?: number;
 }
 
-const { label, title, price, originalPrice, imageText, buttonLabel } = Astro.props;
-const imageSrc = `https://placehold.co/480x360?text=${encodeURIComponent(imageText)}`;
+const { label, title, price, originalPrice, visual, buttonLabel, revealDelay = 0 } = Astro.props;
 ---
 
-<article class="overflow-hidden rounded-md border border-border bg-surface shadow-lg shadow-black/15">
-  <img class="h-52 w-full bg-white object-contain p-4" src={imageSrc} alt={title} />
+<article data-reveal style={`--reveal-delay: ${revealDelay}ms`} class="overflow-hidden rounded-md border border-border bg-surface shadow-lg shadow-black/15">
+  <div class={`product-sketch product-sketch--${visual}`} aria-hidden="true"></div>
   <div class="p-5">
     <p class="text-xs font-bold uppercase text-accent">{label}</p>
     <h3 class="mt-1 min-h-12 font-extrabold">{title}</h3>

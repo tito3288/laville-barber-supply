@@ -3,6 +3,7 @@
 @theme {
   --color-primary: #0a4a73;
   --color-accent: #bb4027;
+  --color-cream: #e8e4d2;
   --color-background: #071827;
   --color-surface: #101f2d;
   --color-foreground: #f8fafc;
@@ -34,4 +35,172 @@ body {
 
 .head {
   font-family: var(--font-heading);
+}
+
+.has-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 680ms ease,
+    transform 680ms ease;
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.has-reveal [data-reveal="fade-left"] {
+  transform: translateX(-1.5rem);
+}
+
+.has-reveal [data-reveal="fade-right"] {
+  transform: translateX(1.5rem);
+}
+
+.has-reveal [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .has-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee__track {
+  display: inline-flex;
+  min-width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.marquee__item::after {
+  width: 0.38rem;
+  height: 0.38rem;
+  margin-inline: 1.35rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  content: "";
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+    transform: translateX(0);
+  }
+}
+
+.product-sketch {
+  position: relative;
+  min-height: 13rem;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(187, 64, 39, 0.16), transparent 34%),
+    linear-gradient(135deg, var(--color-cream), #ffffff);
+}
+
+.product-sketch::before,
+.product-sketch::after {
+  position: absolute;
+  content: "";
+}
+
+.product-sketch--clipper::before {
+  inset: 2.25rem auto auto 50%;
+  width: 5.2rem;
+  height: 8.5rem;
+  border: 0.55rem solid var(--color-background);
+  border-radius: 1.2rem 1.2rem 2rem 2rem;
+  transform: translateX(-50%) rotate(-8deg);
+  background: linear-gradient(180deg, var(--color-primary), var(--color-background));
+}
+
+.product-sketch--clipper::after {
+  top: 1.85rem;
+  left: 50%;
+  width: 5.6rem;
+  height: 1.35rem;
+  border-radius: 0.45rem;
+  transform: translateX(-50%) rotate(-8deg);
+  background: repeating-linear-gradient(90deg, var(--color-background) 0 0.35rem, var(--color-border) 0.35rem 0.55rem);
+}
+
+.product-sketch--razor::before {
+  top: 5.25rem;
+  left: 50%;
+  width: 9rem;
+  height: 1.2rem;
+  border-radius: 999px;
+  transform: translateX(-50%) rotate(-18deg);
+  background: var(--color-background);
+}
+
+.product-sketch--razor::after {
+  top: 3.8rem;
+  left: calc(50% + 2.5rem);
+  width: 4rem;
+  height: 2.4rem;
+  border-radius: 0.35rem 1rem 1rem 0.35rem;
+  transform: translateX(-50%) rotate(-18deg);
+  background: var(--color-accent);
+}
+
+.product-sketch--blade::before {
+  inset: 4rem auto auto 50%;
+  width: 8.25rem;
+  height: 4rem;
+  border: 0.45rem solid var(--color-background);
+  border-radius: 0.65rem;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, white, var(--color-cream));
+}
+
+.product-sketch--blade::after {
+  top: 5.55rem;
+  left: 50%;
+  width: 2.1rem;
+  height: 1rem;
+  border: 0.35rem solid var(--color-accent);
+  border-radius: 999px;
+  transform: translateX(-50%);
+}
+
+.product-sketch--machine::before {
+  top: 3.7rem;
+  left: 50%;
+  width: 5.8rem;
+  height: 6.8rem;
+  border-radius: 1.7rem 1.7rem 1rem 1rem;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, var(--color-primary), var(--color-background));
+}
+
+.product-sketch--machine::after {
+  top: 2.25rem;
+  left: 50%;
+  width: 6.5rem;
+  height: 1.6rem;
+  border-radius: 0.5rem;
+  transform: translateX(-50%);
+  background: var(--color-accent);
 }

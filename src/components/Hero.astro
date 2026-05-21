@@ -1,6 +1,6 @@
 <section class="bg-[radial-gradient(circle_at_80%_20%,rgba(187,64,39,0.28),transparent_38%),linear-gradient(135deg,var(--color-background),var(--color-background)_52%,rgba(10,74,115,0.38))]">
   <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-2 md:items-center lg:py-16">
-    <div>
+    <div data-reveal="fade-left">
       <p class="mb-3 inline-flex rounded-full bg-accent/10 px-4 py-2 text-xs font-black uppercase tracking-widest text-accent">
         Family-owned over 60 years
       </p>
@@ -15,12 +15,24 @@
         <a href="#service" class="rounded-full border border-border px-7 py-4 text-center font-extrabold text-foreground hover:border-accent">Repairs & Sharpening</a>
       </div>
     </div>
-    <div class="rounded-lg border border-border bg-gradient-to-br from-subtle to-surface p-5 shadow-xl shadow-black/30">
-      <img
-        class="h-64 w-full rounded-md object-contain sm:h-80"
-        src="https://placehold.co/760x520?text=LaVille+Barber+Supply"
-        alt="Barber supplies arranged for LaVille Barber Supply"
-      />
+    <div data-reveal="fade-right" style="--reveal-delay: 120ms" class="rounded-lg border border-border bg-gradient-to-br from-subtle to-surface p-5 shadow-xl shadow-black/30">
+      <div class="relative min-h-72 overflow-hidden rounded-md border border-border bg-background p-5 sm:min-h-80" aria-label="Featured barber tools">
+        <div class="absolute left-6 top-6 rounded-full bg-accent px-4 py-2 text-xs font-black uppercase tracking-widest text-white">
+          Shop ready
+        </div>
+        <div class="absolute bottom-5 left-5 right-5 rounded-md border border-border bg-surface/95 p-4 shadow-lg shadow-black/20">
+          <p class="text-xs font-black uppercase tracking-widest text-accent">Featured kit</p>
+          <p class="mt-1 font-extrabold text-foreground">Clippers, blades, shears & repair support</p>
+        </div>
+        <div class="absolute right-8 top-8 h-44 w-24 rounded-[2rem] border-8 border-background bg-cream shadow-2xl shadow-black/30">
+          <div class="mx-auto mt-5 h-8 w-16 rounded-md bg-accent"></div>
+          <div class="mx-auto mt-4 h-20 w-12 rounded-b-3xl rounded-t-xl bg-primary"></div>
+        </div>
+        <div class="absolute right-32 top-20 h-36 w-24 rotate-6 rounded-[1.5rem] border-8 border-background bg-white shadow-2xl shadow-black/20">
+          <div class="mx-auto mt-8 h-20 w-4 rounded-full bg-primary"></div>
+        </div>
+        <div class="absolute bottom-24 right-8 h-5 w-36 -rotate-12 rounded-full bg-accent"></div>
+      </div>
     </div>
   </div>
 </section>

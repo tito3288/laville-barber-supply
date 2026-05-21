@@ -2,6 +2,7 @@ export const theme = {
   colors: {
     primary: "#0a4a73",
     accent: "#bb4027",
+    cream: "#e8e4d2",
     background: "#071827",
     surface: "#101f2d",
     foreground: "#f8fafc",
